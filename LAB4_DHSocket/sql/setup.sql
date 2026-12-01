@@ -1,0 +1,18 @@
+USE master;
+GO
+IF DB_ID(N'LAB4_DHSocket') IS NULL CREATE DATABASE LAB4_DHSocket;
+GO
+USE LAB4_DHSocket;
+GO
+IF OBJECT_ID(N'dbo.EventHistory', N'U') IS NULL CREATE TABLE dbo.EventHistory (id BIGINT IDENTITY(1,1) PRIMARY KEY, event_time DATETIME2(0) NOT NULL DEFAULT SYSDATETIME(), actor NVARCHAR(80) NOT NULL, action_name NVARCHAR(100) NOT NULL, result_status NVARCHAR(50) NOT NULL);
+GO
+USE master;
+GO
+IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name=N'lab4_user') CREATE LOGIN lab4_user WITH PASSWORD=N'LabUser@2026', CHECK_POLICY=ON;
+GO
+USE LAB4_DHSocket;
+GO
+IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name=N'lab4_user') CREATE USER lab4_user FOR LOGIN lab4_user;
+GO
+GRANT SELECT, INSERT ON dbo.EventHistory TO lab4_user;
+GO

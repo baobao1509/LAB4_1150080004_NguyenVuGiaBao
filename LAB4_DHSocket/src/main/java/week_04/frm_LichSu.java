@@ -1,0 +1,2 @@
+package week_04;import javax.swing.*;
+public class frm_LichSu extends LabForm {JTable table=new JTable(HistoryDao.emptyModel());public frm_LichSu(){super("Lịch sử thao tác - dbo.EventHistory");panel.add(new JScrollPane(table));button("Tải lại",this::load);finish();load();}void load(){try{table.setModel(HistoryDao.loadLatest(50));status.setText("Đã tải "+table.getRowCount()+" dòng");}catch(Exception e){status.setText(e.getMessage());}}}
